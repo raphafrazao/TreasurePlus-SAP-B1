@@ -58,6 +58,48 @@ namespace TreasurePlus
 
                 // 4. REGISTRAR O UDO (User Defined Object)
                 RegistrarUDO("TP_LOAN", "TreasurePlus - Empréstimos", "TP_LOAN", "TP_LOAN_LINES");
+
+                // =========================================================
+                // MÓDULO DE INVESTIMENTOS (COMPROMISSADAS, CDBs, ETC.)
+                // =========================================================
+
+                // 1. TABELAS (UDTs)
+                CriarTabela("TP_INV", "Contratos de Investimentos", BoUTBTableType.bott_Document);
+                CriarTabela("TP_INV_LINES", "Movimentações de Investimentos", BoUTBTableType.bott_DocumentLines);
+
+                // 2. CAMPOS DE CABEÇALHO (@TP_INV)
+                CriarCampo("TP_INV", "NumContrato", "Nº Contrato / Operação", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 50);
+                CriarCampo("TP_INV", "DescInv", "Descrição / Ativo", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 100);
+                CriarCampo("TP_INV", "CreditorNumber", "Instituição / PN", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV", "StartDate", "Data de Início", BoFieldTypes.db_Date, BoFldSubTypes.st_None, 10);
+                CriarCampo("TP_INV", "EndDate", "Data de Vencimento", BoFieldTypes.db_Date, BoFldSubTypes.st_None, 10);
+                CriarCampo("TP_INV", "InitAmount", "Valor Inicial Investido", BoFieldTypes.db_Float, BoFldSubTypes.st_Price, 11);
+                CriarCampo("TP_INV", "RateType", "Indexador / Taxa", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV", "Rate", "Taxa / % Indexador", BoFieldTypes.db_Float, BoFldSubTypes.st_Rate, 11);
+                CriarCampo("TP_INV", "BPLId", "Filial do Investimento", BoFieldTypes.db_Numeric, BoFldSubTypes.st_None, 11);
+                CriarCampo("TP_INV", "InvAcc", "Conta do Investimento", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV", "BankAcc", "Conta Bancária", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV", "YieldAcc", "Conta de Rendimentos", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV", "IRAcc", "Conta de IR", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV", "IOFAcc", "Conta de IOF", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV", "Status", "Status", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 10);
+
+                // 3. CAMPOS DAS LINHAS (@TP_INV_LINES)
+                // MovType sugerido na aplicação: APL (Aporte/Depósito), RES (Resgate/Saque), REND (Rendimento), IR, IOF
+                CriarCampo("TP_INV_LINES", "Seq", "Sequência", BoFieldTypes.db_Numeric, BoFldSubTypes.st_None, 11);
+                CriarCampo("TP_INV_LINES", "MovDate", "Data do Lançamento", BoFieldTypes.db_Date, BoFldSubTypes.st_None, 10);
+                CriarCampo("TP_INV_LINES", "MovType", "Tipo de Movimentação", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 20);
+                CriarCampo("TP_INV_LINES", "GrossAmt", "Valor Bruto / Movimento", BoFieldTypes.db_Float, BoFldSubTypes.st_Price, 11);
+                CriarCampo("TP_INV_LINES", "TaxIR", "Valor IR", BoFieldTypes.db_Float, BoFldSubTypes.st_Price, 11);
+                CriarCampo("TP_INV_LINES", "TaxIOF", "Valor IOF", BoFieldTypes.db_Float, BoFldSubTypes.st_Price, 11);
+                CriarCampo("TP_INV_LINES", "NetAmt", "Valor Líquido", BoFieldTypes.db_Float, BoFldSubTypes.st_Price, 11);
+                CriarCampo("TP_INV_LINES", "Obs", "Observação", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 100);
+                CriarCampo("TP_INV_LINES", "JE_TransId", "LCM Gerado", BoFieldTypes.db_Numeric, BoFldSubTypes.st_None, 11, UDFLinkedSystemObjectTypesEnum.ulJournalEntries);
+
+                // 4. REGISTRAR O UDO DE INVESTIMENTOS
+                RegistrarUDO("TP_INV", "TreasurePlus - Investimentos", "TP_INV", "TP_INV_LINES");
+
+
             }
             catch (Exception ex)
             {

@@ -1,5 +1,6 @@
 ﻿using SAPbouiCOM.Framework;
 using System;
+using TreasurePlus;
 
 namespace TreasurePlus
 {
@@ -10,6 +11,9 @@ namespace TreasurePlus
 
         // 1. Criamos a constante para o ID do novo botão
         private const string FormPgtoMenuUid = "TreasurePlus.FormPgto";
+
+        // 1. Constante para o novo botão de Investimentos
+        private const string FormInvMenuUid = "TreasurePlus.FormInv";
 
         public void AddMenuItems()
         {
@@ -57,11 +61,14 @@ namespace TreasurePlus
                         activeForm.Show();
                         break;
 
-                    
                     case FormPgtoMenuUid:
-                        // Use o novo nome da classe que o B1 Studio gerou!
                         var formBaixa = new FormPgto();
                         formBaixa.Show();
+                        break;
+
+                    case FormInvMenuUid:
+                        var formInv = new FormInvestimento();
+                        formInv.Show();
                         break;
                 }
             }

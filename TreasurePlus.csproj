@@ -52,6 +52,9 @@
     <Compile Include="FORMS\FormBaixaPgto.b1f.cs">
       <DependentUpon>FormBaixaPgto.b1f</DependentUpon>
     </Compile>
+    <Compile Include="FORMS\FormInvestimento.b1f.cs">
+      <DependentUpon>FormInvestimento.b1f</DependentUpon>
+    </Compile>
     <Compile Include="RESOURCES\Resource.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -72,6 +75,9 @@
     <Compile Include="Program.cs" />
     <Compile Include="MENUS\Menu.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="FORMS\FormInvestimento.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="RESOURCES\Resource.resx">
