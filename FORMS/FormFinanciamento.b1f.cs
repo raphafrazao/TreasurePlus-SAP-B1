@@ -142,6 +142,19 @@ namespace TreasurePlus
 
         private void OnCustomInitialize()
         {
+            // Obtém a referência ao formulário atual
+            SAPbouiCOM.Form oForm = (SAPbouiCOM.Form)UIAPIRawForm;
+
+            // Centraliza horizontalmente e verticalmente na área de trabalho do SAP
+            oForm.Left = (SAPbouiCOM.Framework.Application.SBO_Application.Desktop.Width - oForm.Width) / 2;
+            oForm.Top = (SAPbouiCOM.Framework.Application.SBO_Application.Desktop.Height - oForm.Height) / 2;
+
+        
+
+            // Centraliza horizontalmente e verticalmente na área de trabalho do SAP
+            oForm.Left = (SAPbouiCOM.Framework.Application.SBO_Application.Desktop.Width - oForm.Width) / 2;
+            oForm.Top = (SAPbouiCOM.Framework.Application.SBO_Application.Desktop.Height - oForm.Height) / 2;
+
             // Mantém a tela permitindo bloqueios
             this.UIAPIRawForm.SupportedModes = 15;
             this.UIAPIRawForm.AutoManaged = true;

@@ -15,11 +15,16 @@
 			<!-- NÍVEL 3 : Botão para a Tela de Baixa de Empréstimo -->
 			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_SubFolder" Position="-1" String="Baixa de Empréstimo" Type="1" UniqueID="TreasurePlus.FormPgto" Image=""/>
 			<!-- NÍVEL 2: Subpasta de Investimentos dentro da TreasurePlus -->
-			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_Folder" Position="-1" String="Investimentos" Type="2" UniqueID="TreasurePlus_InvFolder" Image=""/>
+			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_Folder" Position="-1" String="Contratos de Investimentos" Type="2" UniqueID="TreasurePlus_InvFolder" Image=""/>
 
 			<!-- NÍVEL 3: Botão para a Tela de Cadastro de Investimentos -->
 			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_InvFolder" Position="-1" String="Cadastro de Investimentos" Type="1" UniqueID="TreasurePlus.FormInv" Image=""/>
-			
+			<!-- NÍVEL 2: Subpasta de Índices dentro da TreasurePlus -->
+			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_Folder" Position="-1" String="Índices Financeiros" Type="2" UniqueID="TreasurePlus_IndFolder" Image=""/>
+
+			<!-- NÍVEL 3: Botões dentro da Subpasta de Índices -->
+			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_IndFolder" Position="-1" String="Cadastro de Índices" Type="1" UniqueID="TreasurePlus.FormIndCad" Image=""/>
+			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_IndFolder" Position="-1" String="Gestão de Valores" Type="1" UniqueID="TreasurePlus.FormIndVal" Image=""/>
 		</action>
 	</Menus>
 </Application>

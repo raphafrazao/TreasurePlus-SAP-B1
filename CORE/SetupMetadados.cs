@@ -58,6 +58,7 @@ namespace TreasurePlus
 
                 // 4. REGISTRAR O UDO (User Defined Object)
                 RegistrarUDO("TP_LOAN", "TreasurePlus - Empréstimos", "TP_LOAN", "TP_LOAN_LINES");
+                
 
                 // =========================================================
                 // MÓDULO DE INVESTIMENTOS (COMPROMISSADAS, CDBs, ETC.)
@@ -98,6 +99,35 @@ namespace TreasurePlus
 
                 // 4. REGISTRAR O UDO DE INVESTIMENTOS
                 RegistrarUDO("TP_INV", "TreasurePlus - Investimentos", "TP_INV", "TP_INV_LINES");
+
+                // =========================================================
+                // MÓDULO DE ÍNDICES FINANCEIROS CUSTOMIZADOS
+                // =========================================================
+
+                // 1. TABELAS (UDTs)
+                CriarTabela("IND_OIDX", "Cadastro de Índices", BoUTBTableType.bott_MasterData);
+                CriarTabela("IND_IDX1", "Valores e Cotações de Índices", BoUTBTableType.bott_MasterDataLines);
+
+                // 2. CAMPOS DE CABEÇALHO (@IND_OIDX)
+                CriarCampo("IND_OIDX", "Periodicidade", "Periodicidade de Apuração", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 1);
+                CriarCampo("IND_OIDX", "TipoValor", "Tipo de Valor", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 1);
+                CriarCampo("IND_OIDX", "Decimais", "Casas Decimais", BoFieldTypes.db_Numeric, BoFldSubTypes.st_None, 2);
+                CriarCampo("IND_OIDX", "Ativo", "Ativo", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 1);
+                CriarCampo("IND_OIDX", "Observacao", "Observações", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 254);
+
+               
+                // 3. CAMPOS DAS LINHAS (@IND_IDX1)
+                CriarCampo("IND_IDX1", "DataRef", "Data de Referência", BoFieldTypes.db_Date, BoFldSubTypes.st_None, 10);
+                CriarCampo("IND_IDX1", "Ano", "Ano de Referência", BoFieldTypes.db_Numeric, BoFldSubTypes.st_None, 4);
+                CriarCampo("IND_IDX1", "Mes", "Mês de Referência", BoFieldTypes.db_Numeric, BoFldSubTypes.st_None, 2);
+                CriarCampo("IND_IDX1", "Semana", "Semana do Ano", BoFieldTypes.db_Numeric, BoFldSubTypes.st_None, 2);
+                CriarCampo("IND_IDX1", "Valor", "Valor / Taxa", BoFieldTypes.db_Float, BoFldSubTypes.st_Rate, 11);
+                CriarCampo("IND_IDX1", "DataCad", "Data de Cadastro", BoFieldTypes.db_Date, BoFldSubTypes.st_None, 10);
+                CriarCampo("IND_IDX1", "UserSign", "Usuário", BoFieldTypes.db_Alpha, BoFldSubTypes.st_None, 50);
+
+                // 4. REGISTRAR O UDO DE ÍNDICES
+                RegistrarUDOIndices("UDO_IND_OIDX", "Gestão de Índices Financeiros", "IND_OIDX", "IND_IDX1");
+
 
 
             }
@@ -197,6 +227,48 @@ namespace TreasurePlus
 
                     oUserObjectMD.FindColumns.ColumnAlias = "U_NumContrato";
                     oUserObjectMD.FindColumns.ColumnDescription = "Contrato";
+                    oUserObjectMD.FindColumns.Add();
+
+                    int lRetCode = oUserObjectMD.Add();
+                    if (lRetCode != 0)
+                        throw new Exception(_oCompany.GetLastErrorDescription());
+                }
+            }
+            finally
+            {
+                if (oUserObjectMD != null)
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(oUserObjectMD);
+            }
+        }
+
+        private void RegistrarUDOIndices(string codigoUDO, string nomeUDO, string tabelaPai, string tabelaFilha)
+        {
+            SAPbobsCOM.UserObjectsMD oUserObjectMD = null;
+            try
+            {
+                oUserObjectMD = (SAPbobsCOM.UserObjectsMD)_oCompany.GetBusinessObject(BoObjectTypes.oUserObjectsMD);
+                if (!oUserObjectMD.GetByKey(codigoUDO))
+                {
+                    oUserObjectMD.Code = codigoUDO;
+                    oUserObjectMD.Name = nomeUDO;
+                    oUserObjectMD.ObjectType = BoUDOObjType.boud_MasterData;
+                    oUserObjectMD.TableName = tabelaPai;
+
+                    oUserObjectMD.CanCancel = BoYesNoEnum.tNO;
+                    oUserObjectMD.CanClose = BoYesNoEnum.tNO;
+                    oUserObjectMD.CanDelete = BoYesNoEnum.tYES;
+                    oUserObjectMD.CanFind = BoYesNoEnum.tYES;
+                    oUserObjectMD.CanLog = BoYesNoEnum.tYES;
+
+                    oUserObjectMD.ChildTables.TableName = tabelaFilha;
+                    oUserObjectMD.ChildTables.Add();
+
+                    oUserObjectMD.FindColumns.ColumnAlias = "Code";
+                    oUserObjectMD.FindColumns.ColumnDescription = "Código do Índice";
+                    oUserObjectMD.FindColumns.Add();
+
+                    oUserObjectMD.FindColumns.ColumnAlias = "Name";
+                    oUserObjectMD.FindColumns.ColumnDescription = "Descrição";
                     oUserObjectMD.FindColumns.Add();
 
                     int lRetCode = oUserObjectMD.Add();

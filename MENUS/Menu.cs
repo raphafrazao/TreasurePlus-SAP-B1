@@ -7,6 +7,7 @@ namespace TreasurePlus
     class Menu
     {
         private const string MenuUid = "TreasurePlus_Folder";
+
         private const string FormMenuUid = "TreasurePlus.Form1";
 
         // 1. Criamos a constante para o ID do novo botão
@@ -15,6 +16,7 @@ namespace TreasurePlus
         // 1. Constante para o novo botão de Investimentos
         private const string FormInvMenuUid = "TreasurePlus.FormInv";
 
+        private const string FormIndCadMenuUid = "TreasurePlus.FormIndCad";
         public void AddMenuItems()
         {
             string xmlMenu = RESOURCES.Resource.MenuAdd;
@@ -69,6 +71,11 @@ namespace TreasurePlus
                     case FormInvMenuUid:
                         var formInv = new FormInvestimento();
                         formInv.Show();
+                        break;
+
+                    case FormIndCadMenuUid:
+                        var formIndCad = new FormIndCad();
+                        formIndCad.Show();
                         break;
                 }
             }

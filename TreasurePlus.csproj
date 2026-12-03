@@ -49,6 +49,9 @@
     <Compile Include="BUSSINES\CalculadoraEmprestimo.cs" />
     <Compile Include="BUSSINES\ContratoBusiness.cs" />
     <Compile Include="CORE\SetupMetadados.cs" />
+    <Compile Include="FORMS\FormIndCad.b1f.cs">
+      <DependentUpon>FormIndCad.b1f</DependentUpon>
+    </Compile>
     <Compile Include="FORMS\FormBaixaPgto.b1f.cs">
       <DependentUpon>FormBaixaPgto.b1f</DependentUpon>
     </Compile>
@@ -61,6 +64,9 @@
       <DependentUpon>Resource.resx</DependentUpon>
     </Compile>
     <None Include=".gitignore" />
+    <None Include="FORMS\FormIndCad.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
     <None Include="FORMS\FormBaixaPgto.b1f">
       <FormCategory>UserForm</FormCategory>
     </None>

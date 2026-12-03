@@ -20,22 +20,29 @@ namespace TreasurePlus
         {
             this.EditText25 = ((SAPbouiCOM.EditText)(this.GetItem("txtFilial").Specific));
             this.EditText25.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText25_ChooseFromListAfter);
+
             this.EditText26 = ((SAPbouiCOM.EditText)(this.GetItem("txtCodePN").Specific));
             this.EditText26.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText26_ChooseFromListAfter);
-            this.EditText27 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaInv").Specific));
-            this.EditText27.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText27_ChooseFromListAfter);
-            this.EditText28 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaBco").Specific));
-            this.EditText28.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText28_ChooseFromListAfter);
-            this.EditText29 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaRnd").Specific));
-            this.EditText29.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText29_ChooseFromListAfter);
-            this.EditText30 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaIR").Specific));
-            this.EditText30.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText30_ChooseFromListAfter);
-            this.EditText31 = ((SAPbouiCOM.EditText)(this.GetItem("U_IRAcc").Specific));
-            this.EditText31.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText31_ChooseFromListAfter);
+
             this.EditText32 = ((SAPbouiCOM.EditText)(this.GetItem("txtNomePN").Specific));
             this.EditText32.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText32_ChooseFromListAfter);
-            this.OnCustomInitialize();
 
+            this.EditText27 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaInv").Specific));
+            this.EditText27.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText27_ChooseFromListAfter);
+
+            this.EditText28 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaBco").Specific));
+            this.EditText28.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText28_ChooseFromListAfter);
+
+            this.EditText29 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaRnd").Specific));
+            this.EditText29.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText29_ChooseFromListAfter);
+
+            this.EditText30 = ((SAPbouiCOM.EditText)(this.GetItem("txtCtaIR").Specific));
+            this.EditText30.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText30_ChooseFromListAfter);
+
+            this.EditText31 = ((SAPbouiCOM.EditText)(this.GetItem("U_IRAcc").Specific));
+            this.EditText31.ChooseFromListAfter += new SAPbouiCOM._IEditTextEvents_ChooseFromListAfterEventHandler(this.EditText31_ChooseFromListAfter);
+
+            this.OnCustomInitialize();
         }
         private SAPbouiCOM.EditText EditText0;
         private SAPbouiCOM.StaticText StaticText1;
@@ -195,7 +202,7 @@ namespace TreasurePlus
             this.UIAPIRawForm.DataSources.UserDataSources.Item(userDataSource).ValueEx = acctName;
         }
 
-      
+
         private void EditText27_ChooseFromListAfter(object sboObject, SAPbouiCOM.SBOItemEventArg pVal)
         {
             // Conta do Investimento
@@ -205,7 +212,7 @@ namespace TreasurePlus
 
         private SAPbouiCOM.EditText EditText28;
 
-        
+
         private void EditText28_ChooseFromListAfter(object sboObject, SAPbouiCOM.SBOItemEventArg pVal)
         {
             // Conta Bancária de Contrapartida
@@ -246,6 +253,16 @@ namespace TreasurePlus
         {
             // Campo txtNomePN
             PreencherPNCFL(pVal);
+
+        }
+
+        private SAPbouiCOM.EditText EditText11;
+        private SAPbouiCOM.EditText EditText13;
+
+        private void EditText13_ChooseFromListAfter(object sboObject, SAPbouiCOM.SBOItemEventArg pVal)
+        {
+            // Conta de IOF
+            PreencherContaCFL(pVal, "U_IOFAcc", "uccIOF");
 
         }
     }
