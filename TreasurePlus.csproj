@@ -55,6 +55,9 @@
     <Compile Include="FORMS\FormBaixaPgto.b1f.cs">
       <DependentUpon>FormBaixaPgto.b1f</DependentUpon>
     </Compile>
+    <Compile Include="FORMS\FormIndVal.b1f.cs">
+      <DependentUpon>FormIndVal.b1f</DependentUpon>
+    </Compile>
     <Compile Include="FORMS\FormInvestimento.b1f.cs">
       <DependentUpon>FormInvestimento.b1f</DependentUpon>
     </Compile>
@@ -81,6 +84,9 @@
     <Compile Include="Program.cs" />
     <Compile Include="MENUS\Menu.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="FORMS\FormIndVal.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
     <None Include="FORMS\FormInvestimento.b1f">
       <FormCategory>UserForm</FormCategory>
     </None>

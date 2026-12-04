@@ -17,6 +17,10 @@ namespace TreasurePlus
         private const string FormInvMenuUid = "TreasurePlus.FormInv";
 
         private const string FormIndCadMenuUid = "TreasurePlus.FormIndCad";
+
+
+        private const string FormIndValMenuUid = "TreasurePlus.FormIndVal";
+
         public void AddMenuItems()
         {
             string xmlMenu = RESOURCES.Resource.MenuAdd;
@@ -76,6 +80,11 @@ namespace TreasurePlus
                     case FormIndCadMenuUid:
                         var formIndCad = new FormIndCad();
                         formIndCad.Show();
+                        break;
+
+                    case FormIndValMenuUid:
+                        var formIndVal = new FormIndVal();
+                        formIndVal.Show();
                         break;
                 }
             }

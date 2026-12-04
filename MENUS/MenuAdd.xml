@@ -25,6 +25,8 @@
 			<!-- NÍVEL 3: Botões dentro da Subpasta de Índices -->
 			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_IndFolder" Position="-1" String="Cadastro de Índices" Type="1" UniqueID="TreasurePlus.FormIndCad" Image=""/>
 			<Menu Checked="0" Enabled="1" FatherUID="TreasurePlus_IndFolder" Position="-1" String="Gestão de Valores" Type="1" UniqueID="TreasurePlus.FormIndVal" Image=""/>
+			
+			
 		</action>
 	</Menus>
 </Application>
